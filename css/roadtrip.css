@@ -1,0 +1,54 @@
+/* A scroll-driven career road; the landscape stays in view as milestones pass. */
+.road-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 22px}.road-intro p{margin:0;max-width:660px;color:var(--muted);font-size:16px;line-height:1.6}.road-skip{font-size:13px;color:var(--accent);border-bottom:1px solid currentColor;white-space:nowrap}
+.career-road{position:relative;isolation:isolate;overflow:clip;border:1px solid #3d3d3d;border-radius:18px;background:#101218;min-width:0;--road-pad:3.5%;--board-width:36%;--trip-road-width:110px}
+.road-scenery{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.road-landscape{position:sticky;top:0;height:100svh;background:linear-gradient(90deg,#05060940,#080a1155 40%,#080a1155 60%,#05060940),linear-gradient(0deg,#080a0d8c,#080a0d11 55%,#080a0d55),url('../assets/images/journey-mountains.webp') center center/cover no-repeat}
+.road-landscape::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 65%);pointer-events:none}
+.road-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.road-hud{position:sticky;z-index:7;top:74px;margin:16px 16px 0 auto;padding:10px 13px;width:248px;display:grid;grid-template-columns:1fr auto;gap:8px;color:#e7e6df;background:#080a0de8;border:1px solid #77776d6b;border-radius:8px;box-shadow:0 5px 20px #0008;pointer-events:none;backdrop-filter:blur(10px)}
+.road-hud-label{font:10px/1.4 monospace;letter-spacing:.035em;display:flex;align-items:center;gap:7px;white-space:nowrap}.road-hud-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px var(--accent);flex:none}.road-hud-count{font:11px/1.4 monospace;color:var(--accent)}.road-progress{height:3px;grid-column:1/-1;background:#454744;border-radius:2px;overflow:hidden}.road-progress span{width:0;height:100%;display:block;background:var(--accent);box-shadow:0 0 9px var(--accent)}
+.road-origin,.road-destination{position:relative;text-align:center;margin:16px auto;color:var(--accent);width:94px;padding:10px 8px;background:#111610db;border:1px solid var(--accent);border-radius:5px;z-index:2;box-shadow:0 4px 18px #0008}.road-origin span,.road-destination span{display:block;font:10px/1.2 monospace;color:var(--muted);letter-spacing:.12em}.road-origin strong,.road-destination strong{display:block;font:700 24px/1.1 Barlow,sans-serif;margin-top:4px;letter-spacing:.03em}
+.road-destination{margin:12px auto 35px}
+.road-stops{padding:0;list-style:none;margin:15px 0;position:relative;z-index:1}
+.road-stop{position:relative;display:flex;align-items:center;min-height:375px;padding:26px var(--road-pad);scroll-margin-top:105px}
+.road-stop:nth-child(even){justify-content:flex-end}
+.road-board{width:var(--board-width);min-width:0;position:relative;isolation:isolate;border:2px solid #9caa8870;border-radius:9px;padding:17px 19px 19px;background:linear-gradient(140deg,#202620f0,#101410f5);box-shadow:0 14px 28px #0009,inset 0 0 0 4px #101410,inset 0 0 0 5px #5c665468;transition:border-color .4s,box-shadow .4s,transform .45s,opacity .45s;z-index:3}
+.road-board::before,.road-board::after{content:"";position:absolute;z-index:-1;width:9px;height:32px;bottom:-32px;background:linear-gradient(90deg,#353a37,#9c9c91,#333b34);border-radius:0 0 2px 2px;box-shadow:2px 5px 8px #0008}.road-board::before{left:15%}.road-board::after{right:15%}
+.road-board-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--accent);font:11px/1.4 monospace;text-transform:uppercase;letter-spacing:.025em;border-bottom:1px solid #77776b6b;padding-bottom:8px;margin-bottom:13px}.road-stop-number{color:#c4cbb7;white-space:nowrap}
+.road-board h3{font:700 clamp(27px,3vw,43px)/1.04 Barlow,sans-serif;margin:0 0 8px;color:#f0f0e6;text-transform:uppercase;overflow-wrap:anywhere}
+.road-role{font-size:17px;color:#f2f3ed;font-weight:700;margin:0 0 7px;line-height:1.25}.road-dates{font-size:13px;color:#b7bdb0;margin:0 0 13px;line-height:1.45}
+.road-responsibilities{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:9px}.road-responsibilities li{font-size:14px;color:#d3d8ce;line-height:1.42;padding-left:13px;position:relative}.road-responsibilities li::before{content:"";position:absolute;top:.54em;left:0;width:5px;height:5px;background:var(--accent);border-radius:1px}
+.road-skills{display:flex;gap:6px;flex-wrap:wrap;margin:0}.road-skills span{font:12px/1.4 sans-serif;padding:5px 7px;border:1px solid #6973658c;border-radius:3px;background:#ffffff09;color:#d3d7cc}
+.road-stop.active .road-board{border-color:var(--accent);box-shadow:0 12px 36px #000b,0 0 25px color-mix(in srgb,var(--accent) 16%,transparent),inset 0 0 0 4px #101410,inset 0 0 0 5px color-mix(in srgb,var(--accent) 33%,#293528);transform:translateY(-3px)}
+.road-enhanced .road-stop:not(.active) .road-board{opacity:.83}.road-enhanced .road-stop.passed .road-board{opacity:1}.road-stop:hover .road-board{opacity:1}
+.road-connector{position:absolute;height:2px;background:linear-gradient(90deg,#85887d55,var(--accent));top:50%;z-index:1;opacity:.6;pointer-events:none}
+.road-stop:nth-child(even) .road-connector{background:linear-gradient(90deg,var(--accent),#85887d55)}
+.road-marker{display:none;position:absolute;top:50%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;place-items:center;background:#151a16;color:#c5c9b9;border:1px solid #8a9182;font:700 12px monospace;z-index:2;box-shadow:0 4px 9px #0008}
+.road-enhanced .road-marker{display:grid}.road-stop.active .road-marker{background:var(--accent);color:#141414;border-color:var(--accent);box-shadow:0 0 15px color-mix(in srgb,var(--accent) 50%,transparent)}
+.road-car{position:absolute;top:0;left:50%;z-index:5;width:43px;height:79px;display:none;pointer-events:none;transform-origin:center;filter:drop-shadow(3px 5px 5px #000b)}
+.road-enhanced .road-car{display:block}.road-car img{display:block;width:100%;height:100%;object-fit:contain;position:relative;z-index:1}
+.road-car::before{content:"";position:absolute;top:-45%;left:-30%;width:160%;height:80%;background:linear-gradient(0deg,color-mix(in srgb,var(--accent) 46%,transparent),transparent);clip-path:polygon(32% 100%,68% 100%,100% 0,0 0);filter:blur(2px);opacity:.75}
+.road-car::after{content:"";position:absolute;bottom:1px;left:15%;right:15%;height:4px;background:#f85a63;filter:blur(3px);opacity:.8}
+@media(max-width:1050px){.career-road{--board-width:37%;--road-pad:2.5%}.road-stop{min-height:355px;padding-block:24px}.road-board{padding:15px 15px 17px}.road-board h3{font-size:clamp(25px,3.3vw,36px)}.road-role{font-size:16px}.road-responsibilities li{font-size:13px}.road-skills span{font-size:11px}}
+@media(max-width:730px){.road-intro{flex-direction:column;align-items:flex-start;gap:9px}.road-intro p{font-size:15px}.career-road{border-radius:13px;--road-pad:12px;--board-width:78%}.road-landscape{background-position:center center}.road-hud{top:65px;margin:10px 10px 0 auto;width:205px;padding:8px 10px}.road-hud-label,.road-hud-count{font-size:9px}.road-stop,.road-stop:nth-child(even){min-height:285px;justify-content:flex-end;padding:22px var(--road-pad) 33px 0}.road-board{padding:13px 12px 14px}.road-board h3{font-size:clamp(25px,5.2vw,35px)}.road-board-top{font-size:10px;gap:5px;margin-bottom:9px}.road-role{font-size:15px}.road-dates{font-size:12px}.road-responsibilities li{font-size:13px}.road-marker{width:24px;height:24px;font-size:10px}.road-car{width:28px;height:52px}.road-origin,.road-destination{margin-left:8px;margin-right:auto;width:55px;padding:7px 3px}.road-origin span,.road-destination span{font-size:8px;letter-spacing:0}.road-origin strong,.road-destination strong{font-size:19px}.road-stop:nth-child(n) .road-connector{background:linear-gradient(90deg,var(--accent),#85887d55)}}
+@media(max-width:370px){.career-road{--board-width:74%;--road-pad:8px}.road-board{padding:11px 10px 13px}.road-board-top{font-size:9px}.road-board h3{font-size:24px}.road-skills span{font-size:11px}.road-car{width:24px;height:45px}}
+@media(prefers-reduced-motion:reduce){.road-board{transition:none!important;transform:none!important}.road-enhanced .road-stop .road-board{opacity:1}.road-car::before,.road-car::after{display:none}}
+/* Keep progress above the road instead of covering an experience signboard. */
+@media(min-width:731px){.road-hud{margin-inline:auto}.road-car{width:54px;height:91px}}
+@media(max-width:730px){.road-hud{position:relative;top:auto}}
+@media(prefers-reduced-motion:reduce){.road-enhanced .road-car{display:none}}
+/* Map checkpoints and progress are synchronized with the illustrated car. */
+.road-hud{width:248px;gap:7px}
+.drive-checkpoints{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;position:relative;margin:0 0 1px}
+.drive-checkpoints::before{content:"";position:absolute;left:10px;right:10px;top:50%;height:1px;background:#63706b}
+.drive-checkpoints span{position:relative;display:grid;place-items:center;width:24px;height:24px;border:1px solid #76847d;background:#182526;border-radius:50%;font:10px/1 monospace;color:#bdc6c1}
+.drive-checkpoints span.reached{background:var(--accent);border-color:var(--accent);color:#111c18;font-weight:800}
+.drive-checkpoints span.current{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.drive-reached{grid-column:1/-1;font:10px/1.4 monospace;color:#c6d0ca}
+.road-checkpoint-status{display:flex;align-items:center;gap:7px;font:600 11px/1.4 monospace;color:#acbdb4;margin:-3px 0 10px;text-transform:uppercase;letter-spacing:.035em}
+.checkpoint-symbol{display:grid;width:15px;height:15px;place-items:center;border-radius:50%;border:1px solid #778781;font:700 11px/1 sans-serif}
+.road-stop.reached .road-checkpoint-status{color:var(--accent)}.road-stop.reached .checkpoint-symbol{background:var(--accent);border-color:var(--accent);color:#17201c}
+.road-stop.reached .road-marker{background:var(--accent);color:#141414;border-color:var(--accent)}
+.road-stop.active:not(.reached) .road-marker{background:#272e25;color:var(--accent)}
+.road-stop.reached .road-connector{opacity:.95}
+@media(max-width:730px){.road-hud{width:205px;gap:5px}.drive-checkpoints span{width:21px;height:21px;font-size:9px}.drive-reached{font-size:9px}.road-checkpoint-status{font-size:10px;margin-bottom:8px}}
